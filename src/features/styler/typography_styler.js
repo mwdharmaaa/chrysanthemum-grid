@@ -112,9 +112,7 @@ const TypographyStyler = {
         const isLarge = el.classList.contains("width-full") || el.getAttribute("width") >= 60 || el.clientWidth >= 60;
         el.style.setProperty("border-color", "#ffffff", "important");
         el.style.setProperty("border", isLarge ? "3px solid #ffffff" : "2px solid #ffffff", "important");
-        el.style.setProperty("box-shadow", isLarge
-          ? "0 0 20px rgba(255, 255, 255, 0.5), 0 0 5px rgba(255, 255, 255, 0.9)"
-          : "0 0 16px rgba(255, 255, 255, 0.45), 0 0 4px rgba(255, 255, 255, 0.8)", "important");
+        el.style.setProperty("box-shadow", "none", "important");
         el.style.setProperty("filter", "grayscale(100%) contrast(1.15) brightness(1.1)", "important");
       } else {
         el.style.removeProperty("border-color");
@@ -127,8 +125,10 @@ const TypographyStyler = {
     document.querySelectorAll(".user-profile-avatar-wrapper, a[itemprop='image']").forEach((wrap) => {
       if (isYinYang) {
         wrap.style.setProperty("border-color", "#ffffff", "important");
+        wrap.style.setProperty("box-shadow", "none", "important");
       } else {
         wrap.style.removeProperty("border-color");
+        wrap.style.removeProperty("box-shadow");
       }
     });
   },
