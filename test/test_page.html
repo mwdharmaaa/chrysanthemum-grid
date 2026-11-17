@@ -222,6 +222,48 @@
       </div>
     </div>
 
+    <!-- Contribution Activity Section -->
+    <div class="contribution-activity js-contribution-activity" style="margin-top: 32px; border-top: 1px solid #30363d; padding-top: 24px;">
+      <h3 style="font-size: 14px; margin-bottom: 16px; color: #e6edf3;">Contribution activity</h3>
+      
+      <!-- Repository activity item with language dots matching user screenshot -->
+      <ul style="list-style: none; padding: 0; margin-bottom: 24px;">
+        <li class="d-flex flex-justify-between py-1" style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #21262d;">
+          <a class="Link mr-2 tmp-mr-2 text-bold" href="#" style="color: #58a6ff; font-size: 13px; text-decoration: none;">mwdharmaa/skrining-kesehatan</a>
+          <span class="col-2 f6 color-fg-muted" style="font-size: 12px; display: inline-flex; align-items: center; gap: 4px;">
+            <span class="repo-language-color" style="background-color: #3572A5; width: 10px; height: 10px; border-radius: 50%; display: inline-block;"></span>
+            <span>Python</span>
+          </span>
+        </li>
+        <li class="d-flex flex-justify-between py-1" style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #21262d;">
+          <a class="Link mr-2 tmp-mr-2 text-bold" href="#" style="color: #58a6ff; font-size: 13px; text-decoration: none;">mwdharmaa/log-in-ui</a>
+          <span class="col-2 f6 color-fg-muted" style="font-size: 12px; display: inline-flex; align-items: center; gap: 4px;">
+            <span class="repo-language-color" style="background-color: #e34c26; width: 10px; height: 10px; border-radius: 50%; display: inline-block;"></span>
+            <span>HTML</span>
+          </span>
+        </li>
+      </ul>
+
+      <!-- Timeline Milestone Item -->
+      <div class="TimelineItem" style="display: flex; gap: 12px; position: relative;">
+        <div class="TimelineItem-badge" style="width: 32px; height: 32px; border-radius: 50%; background-color: #1b4b5a; border: 1px solid #30363d; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <svg class="octicon octicon-git-pull-request" viewBox="0 0 16 16" width="16" height="16" style="fill: #2da44e;">
+            <path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.25 2.25 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.676-.975a.75.75 0 0 1 1.06 0l3.5 3.5a.75.75 0 0 1 0 1.06l-3.5 3.5a.75.75 0 0 1-1.06-1.06l2.22-2.22H6.75a.75.75 0 0 1 0-1.5h3.19l-2.22-2.22a.75.75 0 0 1 0-1.06ZM12.75 9.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5Z"></path>
+          </svg>
+        </div>
+        <div class="TimelineItem-body" style="flex: 1;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span style="font-size: 14px; font-weight: 600; color: #e6edf3;">Opened their first pull request on GitHub in a private repository</span>
+            <span class="color-fg-muted" style="font-size: 12px; color: #8b949e;">Nov 10</span>
+          </div>
+          <!-- Milestone Card with Boat Illustration -->
+          <div class="border rounded-2" style="background: #142c3a; border: 1px solid #1b4b5a; border-radius: 6px; padding: 16px; overflow: hidden; display: flex; justify-content: center;">
+            <img class="milestone-illustration" src="milestone_boat.png" style="max-width: 100%; height: auto; border-radius: 4px;" alt="Milestone Illustration">
+          </div>
+        </div>
+      </div>
+    </div>
+
     <p class="footer-note">Offline fixture simulating GitHub profile calendar DOM structure.</p>
   </div>
 
@@ -327,6 +369,7 @@
     GoldStyler.styleButtons(settings);
     GoldStyler.styleNavigation(settings);
     GoldStyler.styleAvatar(settings);
+    GoldStyler.styleActivityTimeline(settings);
     ContainerStyler.style(container, settings);
     WingedTooltip.init(settings);
 

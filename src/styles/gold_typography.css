@@ -607,4 +607,86 @@ html[data-cgg-theme="yinYang"] a[itemprop="image"] {
   box-shadow: none !important;
 }
 
+/* ==========================================================================
+   Yin Yang Contribution Activity & Timeline: Pure Monochrome Black & White
+   ========================================================================== */
+
+/* Repository & Activity Language Indicators: Pure White */
+html[data-cgg-theme="yinYang"] .repo-language-color,
+html[data-cgg-theme="yinYang"] [style*="background-color"].repo-language-color,
+html[data-cgg-theme="yinYang"] span[style*="background-color"][style*="border-radius: 50%"],
+html[data-cgg-theme="yinYang"] span[style*="background-color"][style*="border-radius:50%"],
+html[data-cgg-theme="yinYang"] .pinned-item-list-item .repo-language-color,
+html[data-cgg-theme="yinYang"] #user-repositories-list .repo-language-color,
+html[data-cgg-theme="yinYang"] .contribution-activity .repo-language-color {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+/* Timeline Activity Items, Badges & Icons */
+html[data-cgg-theme="yinYang"] .TimelineItem-badge {
+  background-color: #161b22 !important;
+  border-color: #30363d !important;
+  color: #ffffff !important;
+}
+
+html[data-cgg-theme="yinYang"] .TimelineItem-badge svg,
+html[data-cgg-theme="yinYang"] .TimelineItem-badge .octicon,
+html[data-cgg-theme="yinYang"] .TimelineItem-badge path {
+  fill: #ffffff !important;
+  color: #ffffff !important;
+}
+
+/* Activity Milestone Cards & Illustrations: Crisp Monochrome Black & White */
+html[data-cgg-theme="yinYang"] .TimelineItem-body img,
+html[data-cgg-theme="yinYang"] .TimelineItem-body svg:not(.octicon),
+html[data-cgg-theme="yinYang"] .contribution-activity img,
+html[data-cgg-theme="yinYang"] .contribution-activity svg:not(.octicon),
+html[data-cgg-theme="yinYang"] .js-contribution-activity img,
+html[data-cgg-theme="yinYang"] .js-contribution-activity svg:not(.octicon),
+html[data-cgg-theme="yinYang"] .milestone-illustration,
+html[data-cgg-theme="yinYang"] [class*="illustration"],
+html[data-cgg-theme="yinYang"] [class*="milestone"] img,
+html[data-cgg-theme="yinYang"] [class*="milestone"] svg:not(.octicon) {
+  filter: grayscale(100%) contrast(1.15) brightness(1.05) !important;
+  transition: filter 0.2s ease !important;
+}
+
+/* Milestone Card Container with Colored/Teal Background (e.g. First PR Boat Card) */
+html[data-cgg-theme="yinYang"] .TimelineItem-body .border,
+html[data-cgg-theme="yinYang"] .TimelineItem-body .Box,
+html[data-cgg-theme="yinYang"] .TimelineItem-body [style*="background"],
+html[data-cgg-theme="yinYang"] .TimelineItem-body [style*="background-color"],
+html[data-cgg-theme="yinYang"] .contribution-activity .border,
+html[data-cgg-theme="yinYang"] .contribution-activity .Box,
+html[data-cgg-theme="yinYang"] .contribution-activity [style*="background"],
+html[data-cgg-theme="yinYang"] .contribution-activity [style*="background-color"] {
+  border-color: #30363d !important;
+  filter: grayscale(100%) contrast(1.1) !important;
+}
+
+/* Activity Timeline Links and Texts */
+html[data-cgg-theme="yinYang"] .TimelineItem a,
+html[data-cgg-theme="yinYang"] .TimelineItem-body a,
+html[data-cgg-theme="yinYang"] .TimelineItem .Link,
+html[data-cgg-theme="yinYang"] .TimelineItem .Link--primary,
+html[data-cgg-theme="yinYang"] .contribution-activity a,
+html[data-cgg-theme="yinYang"] .contribution-activity .Link,
+html[data-cgg-theme="yinYang"] .contribution-activity .Link--primary {
+  color: #ffffff !important;
+}
+
+html[data-cgg-theme="yinYang"] .TimelineItem .color-fg-muted,
+html[data-cgg-theme="yinYang"] .contribution-activity .color-fg-muted,
+html[data-cgg-theme="yinYang"] .TimelineItem time,
+html[data-cgg-theme="yinYang"] .contribution-activity time {
+  color: #8b949e !important;
+}
+
+html[data-cgg-theme="yinYang"] .TimelineItem li.d-flex,
+html[data-cgg-theme="yinYang"] .contribution-activity li.d-flex {
+  border-color: #21262d !important;
+}
+
+
 

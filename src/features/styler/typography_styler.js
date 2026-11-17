@@ -81,8 +81,11 @@ const TypographyStyler = {
       }
     });
 
-    // 7. Profile Picture / Avatar styling (Pure white border, celestial glow & monochrome filter for Yin Yang)
+    // 7. Profile Picture / Avatar styling (Pure white border & monochrome filter for Yin Yang)
     this.styleAvatar(settings);
+
+    // 8. Activity Timeline & Milestone Illustrations styling (Monochrome black & white for Yin Yang)
+    this.styleActivityTimeline(settings);
 
     // Clean up any repository commit pills (1K+ milestone is strictly for daily commits in tooltip)
     this.styleRepoCommits(settings);
@@ -129,6 +132,81 @@ const TypographyStyler = {
       } else {
         wrap.style.removeProperty("border-color");
         wrap.style.removeProperty("box-shadow");
+      }
+    });
+  },
+
+  styleActivityTimeline(settings = {}) {
+    const isYinYang = (settings.activePalette || "") === "yinYang";
+
+    // 1. Language dots in repo lists and contribution activity
+    const langDots = document.querySelectorAll(
+      ".repo-language-color, span.repo-language-color, span[style*='background-color'][style*='border-radius']"
+    );
+    langDots.forEach((dot) => {
+      if (isYinYang) {
+        if (!dot.hasAttribute("data-cgg-orig-bg")) {
+          dot.setAttribute("data-cgg-orig-bg", dot.style.backgroundColor || dot.getAttribute("style") || "");
+        }
+        dot.style.setProperty("background-color", "#ffffff", "important");
+        dot.style.setProperty("border-color", "#ffffff", "important");
+      } else {
+        const orig = dot.getAttribute("data-cgg-orig-bg");
+        if (orig !== null) {
+          dot.style.setProperty("background-color", orig);
+          dot.removeAttribute("data-cgg-orig-bg");
+        } else {
+          dot.style.removeProperty("background-color");
+        }
+        dot.style.removeProperty("border-color");
+      }
+    });
+
+    // 2. Timeline activity badges (e.g. PR, commit, issue icons in activity feed)
+    const badges = document.querySelectorAll(".TimelineItem-badge");
+    badges.forEach((b) => {
+      if (isYinYang) {
+        b.style.setProperty("background-color", "#161b22", "important");
+        b.style.setProperty("border-color", "#30363d", "important");
+        b.style.setProperty("color", "#ffffff", "important");
+        b.querySelectorAll("svg, .octicon, path").forEach((p) => {
+          p.style.setProperty("fill", "#ffffff", "important");
+          p.style.setProperty("color", "#ffffff", "important");
+        });
+      } else {
+        b.style.removeProperty("background-color");
+        b.style.removeProperty("border-color");
+        b.style.removeProperty("color");
+        b.querySelectorAll("svg, .octicon, path").forEach((p) => {
+          p.style.removeProperty("fill");
+          p.style.removeProperty("color");
+        });
+      }
+    });
+
+    // 3. Milestone cards & illustrations (e.g. first PR boat illustration card)
+    const milestoneCards = document.querySelectorAll(
+      ".TimelineItem-body img, .TimelineItem-body svg:not(.octicon), .contribution-activity img, .contribution-activity svg:not(.octicon), .milestone-illustration, [class*='illustration'], [class*='milestone'] img, [class*='milestone'] svg:not(.octicon)"
+    );
+    milestoneCards.forEach((img) => {
+      if (isYinYang) {
+        img.style.setProperty("filter", "grayscale(100%) contrast(1.15) brightness(1.05)", "important");
+      } else {
+        img.style.removeProperty("filter");
+      }
+    });
+
+    // Milestone card containers with colored backgrounds
+    const cardBoxes = document.querySelectorAll(
+      ".TimelineItem-body .border, .TimelineItem-body .Box, .TimelineItem-body [style*='background'], .contribution-activity .border, .contribution-activity .Box, .contribution-activity [style*='background']"
+    );
+    cardBoxes.forEach((box) => {
+      if (isYinYang) {
+        box.style.setProperty("border-color", "#30363d", "important");
+        box.style.setProperty("filter", "grayscale(100%) contrast(1.1)", "important");
+      } else {
+        box.style.removeProperty("border-color");
+        box.style.removeProperty("filter");
       }
     });
   },

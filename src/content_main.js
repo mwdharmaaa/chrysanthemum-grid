@@ -39,6 +39,9 @@
     if (typeof GoldStyler.styleAvatar === "function") {
       GoldStyler.styleAvatar(currentSettings);
     }
+    if (typeof GoldStyler.styleActivityTimeline === "function") {
+      GoldStyler.styleActivityTimeline(currentSettings);
+    }
     if (typeof WingedTooltip !== "undefined") {
       WingedTooltip.init(currentSettings);
     }

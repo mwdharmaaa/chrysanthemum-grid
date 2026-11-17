@@ -42,6 +42,12 @@ const GoldStyler = {
     }
   },
 
+  styleActivityTimeline(settings = {}) {
+    if (typeof TypographyStyler !== "undefined" && typeof TypographyStyler.styleActivityTimeline === "function") {
+      TypographyStyler.styleActivityTimeline(settings);
+    }
+  },
+
   injectThemeTokens(tokens) {
     if (typeof CssInjector !== "undefined") {
       CssInjector.injectTokens(tokens);
@@ -56,6 +62,7 @@ const GoldStyler = {
     this.styleNavigation(settings);
     this.styleButtons(settings);
     this.styleAvatar(settings);
+    this.styleActivityTimeline(settings);
   }
 };
 
