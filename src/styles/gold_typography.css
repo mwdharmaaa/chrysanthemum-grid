@@ -554,3 +554,56 @@ html[data-cgg-theme="yinYang"] .user-profile-nav .Counter {
   fill: #ffffff !important;
 }
 
+/* Yin Yang Profile Avatar Styling: Pure White Border, Halo Aura & Monochrome Filter */
+html[data-cgg-theme="yinYang"] {
+  --color-avatar-border: #ffffff !important;
+  --avatar-borderColor: #ffffff !important;
+}
+
+html[data-cgg-theme="yinYang"] .avatar,
+html[data-cgg-theme="yinYang"] .avatar-user,
+html[data-cgg-theme="yinYang"] img.avatar,
+html[data-cgg-theme="yinYang"] img.avatar-user,
+html[data-cgg-theme="yinYang"] .user-profile-avatar-wrapper img,
+html[data-cgg-theme="yinYang"] .js-profile-editable-area img,
+html[data-cgg-theme="yinYang"] a[itemprop="image"] img,
+html[data-cgg-theme="yinYang"] .user-profile-sticky-bar img.avatar,
+html[data-cgg-theme="yinYang"] .AppHeader-user img,
+html[data-cgg-theme="yinYang"] .AppHeader-profile .avatar,
+html[data-cgg-theme="yinYang"] .header-nav-current-user .avatar,
+html[data-cgg-theme="yinYang"] [data-hovercard-type="user"] img.avatar,
+html[data-cgg-theme="yinYang"] .avatar-circle {
+  border: 2px solid #ffffff !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.45), 0 0 4px rgba(255, 255, 255, 0.8) !important;
+  filter: grayscale(100%) contrast(1.15) brightness(1.1) !important;
+  transition: box-shadow 0.25s ease, filter 0.25s ease, border-color 0.25s ease !important;
+}
+
+/* Enhanced pure white glow on hover */
+html[data-cgg-theme="yinYang"] .avatar:hover,
+html[data-cgg-theme="yinYang"] .avatar-user:hover,
+html[data-cgg-theme="yinYang"] img.avatar:hover,
+html[data-cgg-theme="yinYang"] img.avatar-user:hover,
+html[data-cgg-theme="yinYang"] .user-profile-avatar-wrapper img:hover,
+html[data-cgg-theme="yinYang"] .js-profile-editable-area img:hover,
+html[data-cgg-theme="yinYang"] a[itemprop="image"] img:hover {
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.8), 0 0 6px #ffffff !important;
+  filter: grayscale(100%) contrast(1.2) brightness(1.18) !important;
+}
+
+/* Large profile sidebar avatar: prominent 3px pure white frame & celestial aura */
+html[data-cgg-theme="yinYang"] .avatar-user.width-full,
+html[data-cgg-theme="yinYang"] a[itemprop="image"] img.avatar-user,
+html[data-cgg-theme="yinYang"] .user-profile-avatar-wrapper img.avatar-user {
+  border: 3px solid #ffffff !important;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5), 0 0 5px rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Ensure avatar parent wrapper / link has no dark borders clipping the white glow */
+html[data-cgg-theme="yinYang"] .user-profile-avatar-wrapper,
+html[data-cgg-theme="yinYang"] a[itemprop="image"] {
+  border-color: #ffffff !important;
+}
+
+

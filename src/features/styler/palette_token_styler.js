@@ -105,6 +105,15 @@ const PaletteTokenStyler = {
     root.style.setProperty("--cgg-accent-glow", palette.glowColor, "important");
     root.style.setProperty("--cgg-badge-bg", isYinYang ? "rgba(255, 255, 255, 0.1)" : "rgba(221, 160, 52, 0.12)", "important");
     root.style.setProperty("--cgg-badge-border", isYinYang ? "rgba(255, 255, 255, 0.35)" : "rgba(221, 160, 52, 0.35)", "important");
+
+    // Profile avatar tokens (Pure white for Yin Yang; default for Chrysanthemum)
+    if (isYinYang) {
+      root.style.setProperty("--color-avatar-border", "#ffffff", "important");
+      root.style.setProperty("--avatar-borderColor", "#ffffff", "important");
+    } else {
+      root.style.removeProperty("--color-avatar-border");
+      root.style.removeProperty("--avatar-borderColor");
+    }
   }
 };
 

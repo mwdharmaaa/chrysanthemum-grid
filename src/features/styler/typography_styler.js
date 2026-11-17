@@ -81,8 +81,56 @@ const TypographyStyler = {
       }
     });
 
+    // 7. Profile Picture / Avatar styling (Pure white border, celestial glow & monochrome filter for Yin Yang)
+    this.styleAvatar(settings);
+
     // Clean up any repository commit pills (1K+ milestone is strictly for daily commits in tooltip)
     this.styleRepoCommits(settings);
+  },
+
+  styleAvatar(settings = {}) {
+    const isYinYang = (settings.activePalette || "") === "yinYang";
+    const avatarSelectors = [
+      ".avatar",
+      ".avatar-user",
+      "img.avatar",
+      "img.avatar-user",
+      ".user-profile-avatar-wrapper img",
+      ".js-profile-editable-area img",
+      "a[itemprop='image'] img",
+      ".user-profile-sticky-bar img.avatar",
+      ".AppHeader-user img",
+      ".AppHeader-profile .avatar",
+      ".header-nav-current-user .avatar",
+      "[data-hovercard-type='user'] img.avatar",
+      ".avatar-circle"
+    ].join(", ");
+
+    const avatars = document.querySelectorAll(avatarSelectors);
+    avatars.forEach((el) => {
+      if (isYinYang) {
+        const isLarge = el.classList.contains("width-full") || el.getAttribute("width") >= 60 || el.clientWidth >= 60;
+        el.style.setProperty("border-color", "#ffffff", "important");
+        el.style.setProperty("border", isLarge ? "3px solid #ffffff" : "2px solid #ffffff", "important");
+        el.style.setProperty("box-shadow", isLarge
+          ? "0 0 20px rgba(255, 255, 255, 0.5), 0 0 5px rgba(255, 255, 255, 0.9)"
+          : "0 0 16px rgba(255, 255, 255, 0.45), 0 0 4px rgba(255, 255, 255, 0.8)", "important");
+        el.style.setProperty("filter", "grayscale(100%) contrast(1.15) brightness(1.1)", "important");
+      } else {
+        el.style.removeProperty("border-color");
+        el.style.removeProperty("border");
+        el.style.removeProperty("box-shadow");
+        el.style.removeProperty("filter");
+      }
+    });
+
+    document.querySelectorAll(".user-profile-avatar-wrapper, a[itemprop='image']").forEach((wrap) => {
+      if (isYinYang) {
+        wrap.style.setProperty("border-color", "#ffffff", "important");
+      } else {
+        wrap.style.removeProperty("border-color");
+      }
+    });
   },
 
   styleRepoCommits(settings = {}) {

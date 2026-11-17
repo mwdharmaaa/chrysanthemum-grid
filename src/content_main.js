@@ -36,6 +36,9 @@
     GoldStyler.styleBorders(currentSettings);
     GoldStyler.styleButtons(currentSettings);
     GoldStyler.styleNavigation(currentSettings);
+    if (typeof GoldStyler.styleAvatar === "function") {
+      GoldStyler.styleAvatar(currentSettings);
+    }
     if (typeof WingedTooltip !== "undefined") {
       WingedTooltip.init(currentSettings);
     }
