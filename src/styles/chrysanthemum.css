@@ -286,11 +286,11 @@ html:not([data-cgg-theme="yinYang"]) .cgg-repo-crown {
   font-size: 11px;
 }
 
-/* Repository Activity Sparklines */
+/* Repository Activity Sparklines (Chrysanthemum Gold) */
 .text-right svg,
 svg[width="155"],
 poll-include-fragment svg {
-  filter: drop-shadow(0 0 1.5px var(--cgg-glow));
+  filter: drop-shadow(0 0 2px rgba(255, 203, 71, 0.6)) !important;
 }
 
 /* Mask line luminance enhancement */
@@ -301,12 +301,34 @@ mask[id^="sparkline-"] path,
   stroke: #ffffff !important;
 }
 
-/* Sparkline direct stroke fallbacks */
-.text-right svg polyline:not(mask polyline),
-.text-right svg path:not(mask path),
-svg.js-activity-overview-graph path,
-svg.js-activity-overview-graph polyline {
-  stroke: var(--cgg-l4) !important;
+/* Chrysanthemum Gold Sparklines & Activity Graph: Royal Gold */
+html:not([data-cgg-theme="yinYang"]) .text-right svg rect,
+html:not([data-cgg-theme="yinYang"]) svg[width="155"] rect,
+html:not([data-cgg-theme="yinYang"]) poll-include-fragment svg rect,
+html:not([data-cgg-theme="yinYang"]) .sparkline-test rect {
+  fill: var(--cgg-accent-primary, var(--cgg-l4, #ffcb47)) !important;
+}
+
+html:not([data-cgg-theme="yinYang"]) .text-right linearGradient stop,
+html:not([data-cgg-theme="yinYang"]) svg[width="155"] linearGradient stop,
+html:not([data-cgg-theme="yinYang"]) poll-include-fragment linearGradient stop,
+html:not([data-cgg-theme="yinYang"]) svg.js-activity-overview-graph linearGradient stop,
+html:not([data-cgg-theme="yinYang"]) defs linearGradient[id*="gradient"] stop,
+html:not([data-cgg-theme="yinYang"]) .sparkline-test linearGradient stop {
+  stop-color: var(--cgg-accent-primary, var(--cgg-l4, #ffcb47)) !important;
+}
+
+html:not([data-cgg-theme="yinYang"]) .text-right svg polyline,
+html:not([data-cgg-theme="yinYang"]) .text-right svg path,
+html:not([data-cgg-theme="yinYang"]) poll-include-fragment svg polyline,
+html:not([data-cgg-theme="yinYang"]) poll-include-fragment svg path,
+html:not([data-cgg-theme="yinYang"]) svg.js-activity-overview-graph path,
+html:not([data-cgg-theme="yinYang"]) svg.js-activity-overview-graph polyline,
+html:not([data-cgg-theme="yinYang"]) svg.js-highlight-blob,
+html:not([data-cgg-theme="yinYang"]) path.js-highlight-blob,
+html:not([data-cgg-theme="yinYang"]) .activity-overview-point {
+  stroke: var(--cgg-accent-primary, var(--cgg-l4, #ffcb47)) !important;
+  color: var(--cgg-accent-primary, var(--cgg-l4, #ffcb47)) !important;
 }
 
 /* Yin Yang Sparklines & Activity Graph: Pure White */
