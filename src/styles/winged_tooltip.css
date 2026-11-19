@@ -222,6 +222,49 @@
   filter: drop-shadow(0 0 8px rgba(255, 203, 71, 0.8)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6)) !important;
 }
 
+/* ==========================================================================
+   Imperial 1K+ Triple Crimson Concentric Rings (Chrysanthemum Gold Exclusive)
+   Cincin 1: Pertahankan ukuran sekarang (108px) pada .cgg-crimson-halo
+   Cincin 2: Mengelilingi Cincin 1 (138px)
+   Cincin 3: Mengelilingi Cincin 2 (168px)
+   ========================================================================== */
+.cgg-winged-tooltip.cgg-grand-1k-tooltip:not(.cgg-tooltip-yinyang) .cgg-crimson-halo::before,
+.cgg-winged-tooltip.cgg-grand-1k-tooltip:not(.cgg-tooltip-yinyang) .cgg-crimson-halo::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+/* Cincin 2: Di sekeliling cincin 1 */
+.cgg-winged-tooltip.cgg-grand-1k-tooltip:not(.cgg-tooltip-yinyang) .cgg-crimson-halo::before {
+  width: 138px;
+  height: 138px;
+  border: 2px solid #e6194b;
+  box-shadow: 0 0 14px #e6194b,
+              0 0 28px rgba(184, 29, 66, 0.75),
+              inset 0 0 10px rgba(230, 25, 75, 0.5);
+  opacity: 0.88;
+  z-index: -1;
+}
+
+/* Cincin 3: Di sekeliling cincin 2 */
+.cgg-winged-tooltip.cgg-grand-1k-tooltip:not(.cgg-tooltip-yinyang) .cgg-crimson-halo::after {
+  width: 168px;
+  height: 168px;
+  border: 1.8px solid #e6194b;
+  box-shadow: 0 0 16px #e6194b,
+              0 0 32px rgba(184, 29, 66, 0.65),
+              inset 0 0 8px rgba(230, 25, 75, 0.4);
+  opacity: 0.76;
+  z-index: -2;
+}
+
 .cgg-tooltip-crown {
   font-size: 14px;
   filter: drop-shadow(0 0 4px #ffcb47);
