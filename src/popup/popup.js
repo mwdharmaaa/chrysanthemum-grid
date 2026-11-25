@@ -8,6 +8,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const hoverToggle = document.getElementById("hoverToggle");
   const bordersToggle = document.getElementById("bordersToggle");
   const wingsToggle = document.getElementById("wingsToggle");
+  const wingsModeBtn = document.getElementById("wingsModeBtn");
+  const wingsModeLabel = document.getElementById("wingsModeLabel");
+  const wingsModePill = document.getElementById("wingsModePill");
   const buttonsToggle = document.getElementById("buttonsToggle");
   const grand1kToggle = document.getElementById("grand1kToggle");
   const swatchStrip = document.getElementById("swatchStrip");
@@ -23,8 +26,35 @@ document.addEventListener("DOMContentLoaded", () => {
   const descButtons = document.getElementById("descButtons");
   const descGrand1k = document.getElementById("descGrand1k");
 
+  function updateWingsUI(enabled, paletteKey) {
+    const isWingsOn = enabled !== false;
+    const isYinYang = paletteKey === "yinYang";
+    if (wingsToggle) wingsToggle.checked = isWingsOn;
+    if (wingsModeBtn) {
+      wingsModeBtn.classList.toggle("is-on", isWingsOn);
+      wingsModeBtn.classList.toggle("is-off", !isWingsOn);
+      wingsModeBtn.setAttribute("aria-pressed", isWingsOn ? "true" : "false");
+    }
+    if (wingsModeLabel) {
+      wingsModeLabel.textContent = isWingsOn ? "Wings Display: ON" : "Wings Display: OFF";
+    }
+    if (wingsModePill) {
+      wingsModePill.textContent = isWingsOn ? "Winged" : "Plain";
+    }
+    if (descWings) {
+      if (!isWingsOn) {
+        descWings.textContent = "Plain tooltip active (wings & aura hidden)";
+      } else {
+        descWings.textContent = isYinYang
+          ? "Flowing ink aura & centered Yin Yang ornament on commit hover"
+          : "Royal gold mecha wings on commit hover";
+      }
+    }
+  }
+
   function updateThemeUI(paletteKey) {
     const isYinYang = paletteKey === "yinYang";
+    const isWingsOn = wingsToggle ? wingsToggle.checked : true;
     if (isYinYang) {
       document.body.setAttribute("data-theme", "yinYang");
       if (rowBorders) rowBorders.classList.add("theme-disabled");
@@ -33,7 +63,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (rowGrand1k) rowGrand1k.classList.add("theme-disabled");
 
       if (descBorders) descBorders.textContent = "Disabled in Yin Yang (Chrysanthemum Gold exclusive)";
-      if (descWings) descWings.textContent = "Flowing ink aura & centered Yin Yang ornament on commit hover";
       if (descButtons) descButtons.textContent = "Disabled in Yin Yang (Chrysanthemum Gold exclusive)";
       if (descGrand1k) descGrand1k.textContent = "Disabled in Yin Yang (Chrysanthemum Gold exclusive)";
     } else {
@@ -44,10 +73,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (rowGrand1k) rowGrand1k.classList.remove("theme-disabled");
 
       if (descBorders) descBorders.textContent = "Imperial crimson outlines on cards & boxes";
-      if (descWings) descWings.textContent = "Royal gold mecha wings on commit hover";
       if (descButtons) descButtons.textContent = "Vibrant crimson style on primary action buttons";
       if (descGrand1k) descGrand1k.textContent = "Regal gold aura & imperial crown on 1,000+ daily commits";
     }
+    updateWingsUI(isWingsOn, paletteKey);
   }
 
   function updateSwatches(paletteKey, isGlow) {
@@ -129,6 +158,14 @@ document.addEventListener("DOMContentLoaded", () => {
   hoverToggle.addEventListener("change", saveSettings);
   if (bordersToggle) bordersToggle.addEventListener("change", saveSettings);
   if (wingsToggle) wingsToggle.addEventListener("change", saveSettings);
+  if (wingsModeBtn) {
+    wingsModeBtn.addEventListener("click", () => {
+      if (wingsToggle) {
+        wingsToggle.checked = !wingsToggle.checked;
+      }
+      saveSettings();
+    });
+  }
   if (buttonsToggle) buttonsToggle.addEventListener("change", saveSettings);
   if (grand1kToggle) grand1kToggle.addEventListener("change", saveSettings);
 
