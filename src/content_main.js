@@ -19,6 +19,12 @@
         if (themeParam && typeof PALETTES !== "undefined" && PALETTES[themeParam]) {
           currentSettings.activePalette = themeParam;
         }
+        const wingsParam = urlParams ? urlParams.get("wings") : null;
+        if (wingsParam === "false") {
+          currentSettings.enableWingedTooltip = false;
+        } else if (wingsParam === "true") {
+          currentSettings.enableWingedTooltip = true;
+        }
         if (typeof window !== "undefined" && window.__CGG_SETTINGS__) {
           currentSettings = { ...currentSettings, ...window.__CGG_SETTINGS__ };
         }
