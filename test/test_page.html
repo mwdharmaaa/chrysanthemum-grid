@@ -361,7 +361,12 @@
 
     const urlParams = new URLSearchParams(window.location.search);
     const theme = urlParams.get("theme") || "chrysanthemum";
-    const settings = { ...DEFAULT_SETTINGS, activePalette: theme };
+    const wingsParam = urlParams.get("wings");
+    const settings = {
+      ...DEFAULT_SETTINGS,
+      activePalette: theme,
+      enableWingedTooltip: wingsParam === "false" ? false : DEFAULT_SETTINGS.enableWingedTooltip
+    };
     GoldStyler.applyPaletteTokens(settings);
     GoldStyler.styleTypography(settings);
     GoldStyler.styleSparklines(settings);

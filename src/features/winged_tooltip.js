@@ -51,6 +51,9 @@ const WingedTooltip = {
 
     // Reset old classes
     host.className = `cgg-winged-tooltip cgg-level-${level}`;
+    if (!enableWings) {
+      host.classList.add("cgg-tooltip-plain");
+    }
 
     if (isYinYang) {
       host.classList.add("cgg-tooltip-yinyang");
@@ -156,7 +159,16 @@ const WingedTooltip = {
     document.documentElement.style.setProperty("--cgg-wing-right", `url("${rightUrl}")`);
     document.documentElement.style.setProperty("--cgg-yinyang-vortex", `url("${vortexUrl}")`);
 
-    TooltipHost.create();
+    const host = TooltipHost.create();
+    const enableWings = settings.enableWingedTooltip !== false;
+    host.classList.toggle("cgg-tooltip-plain", !enableWings);
+    if (!enableWings) {
+      host.classList.remove("has-wings", "has-halo");
+      const vortex = host.querySelector(".cgg-yinyang-vortex");
+      if (vortex) vortex.style.display = "none";
+      const aura = host.querySelector(".cgg-yinyang-aura");
+      if (aura) aura.style.display = "none";
+    }
     this.bindGlobalDelegation();
     this.bindDays();
   }

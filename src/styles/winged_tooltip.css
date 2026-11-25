@@ -685,11 +685,28 @@ tool-tip[for*="contribution"] {
   pointer-events: none !important;
 }
 
-/* Tooltip decoration toggle override (wings toggle) */
+/* Tooltip decoration toggle override (wings toggle - plain mode) */
 html[data-cgg-wings="false"] .cgg-winged-tooltip-wing,
 html[data-cgg-wings="false"] .cgg-crimson-halo,
 html[data-cgg-wings="false"] .cgg-yinyang-aura,
 html[data-cgg-wings="false"] .cgg-yinyang-vortex,
-html[data-cgg-wings="false"] .cgg-yinyang-vortex-emblem {
+html[data-cgg-wings="false"] .cgg-yinyang-vortex-emblem,
+.cgg-winged-tooltip.cgg-tooltip-plain .cgg-winged-tooltip-wing,
+.cgg-winged-tooltip.cgg-tooltip-plain .cgg-crimson-halo,
+.cgg-winged-tooltip.cgg-tooltip-plain .cgg-yinyang-aura,
+.cgg-winged-tooltip.cgg-tooltip-plain .cgg-yinyang-vortex,
+.cgg-winged-tooltip.cgg-tooltip-plain .cgg-yinyang-vortex-emblem {
   display: none !important;
+  visibility: hidden !important;
+}
+
+html[data-cgg-wings="false"] body .cgg-winged-tooltip .cgg-winged-tooltip-content,
+html body .cgg-winged-tooltip.cgg-tooltip-plain:not(.cgg-disabled) .cgg-winged-tooltip-content {
+  background: #161b22 !important;
+  color: #e6edf3 !important;
+  border: 1px solid #30363d !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+  text-shadow: none !important;
+  animation: none !important;
+  backdrop-filter: none !important;
 }
